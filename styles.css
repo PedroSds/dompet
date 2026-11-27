@@ -277,7 +277,6 @@ a {
   --float-delay: 0s;
   opacity: var(--alpha);
   transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(var(--scale));
-  will-change: transform, opacity;
   transition:
     transform 1.3s cubic-bezier(0.16, 1.1, 0.3, 1) var(--enter-delay, 0s),
     opacity 0.85s ease var(--enter-delay, 0s);
@@ -1257,37 +1256,66 @@ a {
     display: inline-flex;
   }
 
+  .site-header.is-scrolled {
+    backdrop-filter: none;
+  }
+
   .site-nav {
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: var(--color-cream);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    padding: 1rem 1.25rem 1.4rem;
-    display: none;
-    box-shadow: var(--shadow-soft);
+    top: calc(100% + .45rem);
+    right: .75rem;
+    width: min(11rem, calc(100vw - 1.5rem));
+    padding: .55rem;
+    border: 1px solid rgb(255 255 255 / 80%);
+    border-radius: 1.15rem;
+    background: rgb(255 250 254 / 88%);
+    backdrop-filter: blur(16px) saturate(145%);
+    box-shadow: 0 12px 32px rgb(46 48 146 / 14%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px) scale(.97);
+    transform-origin: top right;
+    transition: opacity .2s ease, transform .26s cubic-bezier(.22, 1, .36, 1),
+      visibility 0s linear .26s;
   }
 
   .site-nav.is-open {
-    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition-delay: 0s;
   }
 
   .nav-list {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.5rem;
+    gap: .15rem;
   }
 
   .nav-link {
-    display: block;
-    padding: 0.75rem 0.5rem;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .45rem .7rem;
+    border-radius: .7rem;
+  }
+
+  .nav-link:hover, .nav-link:focus-visible {
+    background: rgb(165 70 134 / 9%);
   }
 
   .nav-link--cta {
-    width: 100%;
-    text-align: center;
-    margin-top: 0.4rem;
+    justify-content: center;
+    margin-top: .25rem;
+    border: 0;
+    background: rgb(165 70 134 / 12%);
+    color: var(--color-magenta);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav { transition: none; }
   }
 
   /* Hero: composição centralizada compacta */
@@ -2119,5 +2147,18 @@ body { padding-top: var(--site-header-height); }
       opacity: 1;
       clip-path: shape(from -12% -30%, line to 138% -30%, curve to 130% 130% with 116% 20% / 150% 70%, line to -12% 130%, close);
     }
+  }
+}
+
+/* Release decorative layers when the treats leave the hero. */
+.hero-treats.is-dismissed {
+  visibility: hidden;
+}
+.hero-treats.is-dismissed .hero-treat-img {
+  animation-play-state: paused;
+}
+@media (max-width: 760px) {
+  .hero-treats .hero-treat-img {
+    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 15%));
   }
 }

@@ -3,31 +3,31 @@
     consultas: {
       title: 'Consultas veterinárias',
       desc: 'Cuidado de rotina para cães e gatos.',
-      img: 'assets/service-consultas.jpg',
+      img: 'assets/service-consultas.webp',
       alt: 'Veterinária realizando consulta de rotina em cão na Dom Pet',
     },
     exames: {
       title: 'Exames laboratoriais e de imagem',
       desc: 'Diagnóstico preciso e ágil para acompanhar a saúde do seu pet.',
-      img: 'assets/service-exames.jpg',
+      img: 'assets/service-exames.webp',
       alt: 'Veterinária realizando exame de diagnóstico em cão tranquilo na Dom Pet',
     },
     cirurgias: {
       title: 'Cirurgias veterinárias',
       desc: 'Procedimentos seguros com monitoramento dedicado e pós-operatório acolhedor.',
-      img: 'assets/service-cirurgias.jpg',
+      img: 'assets/service-cirurgias.webp',
       alt: 'Veterinária acompanhando cão em recuperação cirúrgica na Dom Pet',
     },
     'banho-tosa': {
       title: 'Banho e tosa',
       desc: 'Higiene, conforto e cuidado estético com produtos adequados para cada pelagem.',
-      img: 'assets/service-banho-tosa.jpg',
+      img: 'assets/service-banho-tosa.webp',
       alt: 'Profissional cuidando de cachorro shih-tzu no banho e tosa da Dom Pet',
     },
     petshop: {
       title: 'Pet shop completo',
       desc: 'Rações, acessórios, brinquedos e itens selecionados para o dia a dia.',
-      img: 'assets/service-petshop.jpg',
+      img: 'assets/service-petshop.webp',
       alt: 'Comedouro, brinquedos e caminha disponíveis no pet shop da Dom Pet',
     },
   };
@@ -202,17 +202,30 @@
   const siteNav = document.getElementById('site-nav');
 
   if (navToggle && siteNav) {
+    const setMenuOpen = (open) => {
+      navToggle.setAttribute('aria-expanded', String(open));
+      siteNav.classList.toggle('is-open', open);
+    };
+
     navToggle.addEventListener('click', () => {
-      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!expanded));
-      siteNav.classList.toggle('is-open', !expanded);
+      setMenuOpen(navToggle.getAttribute('aria-expanded') !== 'true');
     });
 
-    siteNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navToggle.setAttribute('aria-expanded', 'false');
-        siteNav.classList.remove('is-open');
-      });
+    siteNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (!siteNav.contains(event.target) && !navToggle.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        navToggle.focus();
+      }
     });
   }
 
@@ -234,7 +247,13 @@
     const treatsWrap = document.getElementById('hero-treats');
     if (!hero || !treatsWrap) return;
 
-    const items = Array.from(treatsWrap.querySelectorAll('.hero-treat'));
+    const items = Array.from(treatsWrap.querySelectorAll('.hero-treat'), (item) => ({
+      style: item.style,
+      power: 1.65 - Number(item.dataset.stagger || 0),
+      x: Number(item.dataset.exitX || 0),
+      y: Number(item.dataset.exitY || -340),
+      rotation: Number(item.dataset.exitRot || 45),
+    }));
     if (!items.length) return;
 
     if (prefersReducedMotion.matches) {
@@ -250,34 +269,36 @@
     });
 
     let rafId = null;
+    let lastProgress = -1;
+    let distance = 180;
+    const measureHero = () => {
+      distance = Math.max(hero.offsetHeight * .52, 180);
+      onScroll();
+    };
     const clamp = (value) => Math.min(1, Math.max(0, value));
 
     const applyFrame = () => {
       rafId = null;
       // Começa no primeiro pixel da página, inclusive com o cabeçalho fixo.
-      const distance = Math.max(hero.offsetHeight * 0.52, 180);
       const progress = clamp(window.scrollY / distance);
+      if (progress === lastProgress) return;
+      lastProgress = progress;
       treatsWrap.classList.toggle('is-scrolling', progress > 0);
+      treatsWrap.classList.toggle('is-dismissed', progress === 1);
 
-      items.forEach((item) => {
-        const stagger = Number(item.dataset.stagger || 0);
-        const eased = 1 - Math.pow(1 - progress, 1.65 - stagger);
-        const x = Number(item.dataset.exitX || 0);
-        const y = Number(item.dataset.exitY || -340);
-        const rotation = Number(item.dataset.exitRot || 45);
-
-        item.style.setProperty('--tx', `${(x * eased).toFixed(2)}px`);
-        item.style.setProperty('--ty', `${(y * eased).toFixed(2)}px`);
-        item.style.setProperty('--rot', `${(rotation * eased).toFixed(2)}deg`);
-        item.style.setProperty('--scale', (1 - .55 * eased).toFixed(3));
-        // No topo, o CSS ainda controla a opacidade da entrada.
-        if (progress > 0) {
-          item.style.setProperty('--alpha', clamp(1 - eased * 1.2).toFixed(3));
-        } else {
+      items.forEach(({ style, power, x, y, rotation }) => {
+        if (progress === 0) {
           for (const property of ['--tx', '--ty', '--rot', '--scale', '--alpha']) {
-            item.style.removeProperty(property);
+            style.removeProperty(property);
           }
+          return;
         }
+        const eased = 1 - (1 - progress) ** power;
+        style.setProperty('--tx', `${(x * eased).toFixed(2)}px`);
+        style.setProperty('--ty', `${(y * eased).toFixed(2)}px`);
+        style.setProperty('--rot', `${(rotation * eased).toFixed(2)}deg`);
+        style.setProperty('--scale', (1 - .55 * eased).toFixed(3));
+        style.setProperty('--alpha', clamp(1 - eased * 1.2).toFixed(3));
       });
     };
 
@@ -285,9 +306,9 @@
       if (rafId === null) rafId = requestAnimationFrame(applyFrame);
     };
 
-    onScroll();
+    measureHero();
+    new ResizeObserver(measureHero).observe(hero);
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
   }
 
   initHeroTreatsAnimation();
