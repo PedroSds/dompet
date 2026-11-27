@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="172" viewBox="0 0 192 172">
+  <defs>
+    <g id="branch" fill="#A54686">
+      <path d="M0 61Q-8 39 7 8" fill="none" stroke="#A54686" stroke-width="1.2"/>
+      <path d="M1 47Q-21 46-19 30Q-3 32 1 47M0 40Q4 23 20 24Q18 38 0 40M2 30Q-13 25-10 13Q4 18 2 30M5 23Q9 10 22 11Q19 22 5 23M7 15Q1 7 8 0Q16 6 7 15"/>
+    </g>
+  </defs>
+  <use href="#branch" transform="translate(45 10) rotate(-27) scale(1.12)" opacity=".7"/>
+  <use href="#branch" transform="translate(133 45) rotate(28) scale(.86)" opacity=".48"/>
+  <use href="#branch" transform="translate(77 96) rotate(36) scale(.94)" opacity=".62"/>
+  <use href="#branch" transform="translate(157 132) rotate(-35) scale(.57)" opacity=".38"/>
+  <g fill="#A54686" opacity=".38">
+    <circle cx="26" cy="91" r="1.6"/><circle cx="107" cy="22" r="1.8"/>
+    <circle cx="112" cy="140" r="1.5"/><circle cx="174" cy="84" r="1.4"/>
+  </g>
+</svg>

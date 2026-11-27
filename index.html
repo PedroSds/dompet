@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dom Pet | Clínica Veterinária e Pet Shop em Santarém, PA</title>
+  <meta name="description" content="Dom Pet — Clínica veterinária, consultas, exames, cirurgias, banho e tosa e pet shop em Santarém, Pará. Cuidado em cada fase da vida do seu pet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Degular é uma fonte comercial; usamos Plus Jakarta Sans (corpo/UI) e Anton + Barlow Condensed (título condensado da hero e destaques) como equivalentes licenciadas no Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    if (new URLSearchParams(location.search).get('fundo') === 'caixa') {
+      document.documentElement.dataset.heroBackground = 'caixa';
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=onda-estavel" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- CABEÇALHO -->
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo" aria-label="Dom Pet — Clínica Veterinária e Pet Shop, ir para o início">
+        <img class="brand-image" src="assets/logo-dom-pet.png" alt="Dom Pet, consultório e estética animal" width="505" height="102" />
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Abrir menu de navegação"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link">Início</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre</a></li>
+          <li><a href="#servicos" class="nav-link">Serviços</a></li>
+          <li class="nav-item-mobile-cta"><a href="#contato" class="nav-link nav-link--cta">Contato</a></li>
+        </ul>
+      </nav>
+
+      <a href="#contato" class="header-cta">Contato</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <!-- Ração e petiscos flutuantes (entrada suave caindo + saída reversa ao rolar) -->
+      <div class="hero-treats" id="hero-treats" aria-hidden="true">
+        <!-- Lado esquerdo -->
+        <div class="hero-treat hero-treat--high-left hero-treat--high-middle" data-exit-x="-55" data-exit-y="-300" data-exit-rot="-48" data-stagger=".08">
+          <img src="assets/hero-treat-bone.png" alt="" class="hero-treat-img" />
+        </div>
+        <div class="hero-treat hero-treat--bowl" data-exit-x="-55" data-exit-y="-310" data-exit-rot="-28" data-stagger="0">
+          <img src="assets/hero-dog-bowl.png" alt="" class="hero-treat-img" width="901" height="641" />
+        </div>
+        <div class="hero-treat hero-treat--bone-lg" data-exit-x="-75" data-exit-y="-390" data-exit-rot="-68" data-stagger="0.06">
+          <img src="assets/hero-treat-bone.png" alt="" class="hero-treat-img" width="830" height="774" />
+        </div>
+        <div class="hero-treat hero-treat--bone-sm" data-exit-x="-42" data-exit-y="-440" data-exit-rot="54" data-stagger="0.14">
+          <img src="assets/hero-treat-bone.png" alt="" class="hero-treat-img" width="830" height="774" />
+        </div>
+        <div class="hero-treat hero-treat--roll-l1" data-exit-x="-60" data-exit-y="-350" data-exit-rot="62" data-stagger="0.11">
+          <img src="assets/hero-treat-roll.png" alt="" class="hero-treat-img" width="764" height="746" />
+        </div>
+        <div class="hero-treat hero-treat--kibble-l1" data-exit-x="-48" data-exit-y="-360" data-exit-rot="-74" data-stagger="0.09">
+          <img src="assets/hero-kibble-piece.png" alt="" class="hero-treat-img" width="849" height="840" />
+        </div>
+        <div class="hero-treat hero-treat--kibble-l2" data-exit-x="-85" data-exit-y="-420" data-exit-rot="58" data-stagger="0.18">
+          <img src="assets/hero-kibble-piece.png" alt="" class="hero-treat-img" width="849" height="840" />
+        </div>
+        <div class="hero-treat hero-treat--kibble-l3" data-exit-x="-36" data-exit-y="-320" data-exit-rot="-52" data-stagger="0.22">
+          <img src="assets/hero-kibble-piece.png" alt="" class="hero-treat-img" width="849" height="840" />
+        </div>
+        <div class="hero-treat hero-treat--kibble-l4" data-exit-x="-68" data-exit-y="-290" data-exit-rot="48" data-stagger="0.16">
+          <img src="assets/hero-kibble-piece.png" alt="" class="hero-treat-img" width="849" height="840" />
+        </div>
+
+        <div class="hero-treat hero-treat--kibble-l5" data-exit-x="-60" data-exit-y="-340" data-exit-rot="-40" data-stagger=".12">
+          <img src="assets/hero-treat-roll.png" alt="" class="hero-treat-img" width="764" height="746" />
+        </div>
+        <div class="hero-treat hero-treat--kibble-l6" data-exit-x="-60" data-exit-y="-340" data-exit-rot="-40" data-stagger=".19">
+          <img src="assets/hero-treat-bone.png" alt="" class="hero-treat-img" width="830" height="774" />
+        </div>
+        <!-- Lado direito, dedicado aos gatos -->
+        <div class="hero-treat hero-treat--high-right hero-treat--high-middle" data-exit-x="55" data-exit-y="-300" data-exit-rot="48" data-stagger=".08">
+          <img src="assets/gato-petisco-peixe.png" alt="" class="hero-treat-img" />
+        </div>
+        <div class="hero-treat hero-treat--high-right hero-treat--high-upper" data-exit-x="55" data-exit-y="-300" data-exit-rot="48" data-stagger=".08">
+          <img src="assets/hero-cat-kibble.png" alt="" class="hero-treat-img" />
+        </div>
+        <div class="hero-treat hero-treat--cat-bowl" data-exit-x="55" data-exit-y="-310" data-exit-rot="28" data-stagger="0.02">
+          <img src="assets/hero-cat-bowl.png" alt="" class="hero-treat-img" />
+        </div>
+        <div class="hero-treat hero-treat--roll-1" data-exit-x="72" data-exit-y="-370" data-exit-rot="64" data-stagger="0.04">
+          <img src="assets/gato-petisco-almofada.png" alt="" class="hero-treat-img" width="764" height="746" />
+        </div>
+        <div class="hero-treat hero-treat--roll-2" data-exit-x="45" data-exit-y="-330" data-exit-rot="-58" data-stagger="0.12">
+          <img src="assets/gato-petisco-almofada.png" alt="" class="hero-treat-img" width="764" height="746" />
+        </div>
+        <div class="hero-treat hero-treat--bone-r1" data-exit-x="52" data-exit-y="-430" data-exit-rot="72" data-stagger="0.15">
+          <img src="assets/gato-petisco-peixe.png" alt="" class="hero-treat-img" width="830" height="774" />
+        </div>
+        <div class="hero-treat hero-treat--bone-r2" data-exit-x="88" data-exit-y="-340" data-exit-rot="-62" data-stagger="0.2">
+          <img src="assets/gato-petisco-peixe.png" alt="" class="hero-treat-img" width="830" height="774" />
+        </div>
+        <div class="hero-treat hero-treat--kibble-r1" data-exit-x="62" data-exit-y="-410" data-exit-rot="78" data-stagger="0.05">
+          <img src="assets/hero-cat-kibble.png" alt="" class="hero-treat-img" width="849" height="840" />
+        </div>
+        <div class="hero-treat hero-treat--kibble-r2" data-exit-x="90" data-exit-y="-380" data-exit-rot="-66" data-stagger="0.11">
+          <img src="assets/hero-cat-kibble.png" alt="" class="hero-treat-img" width="849" height="840" />
+        </div>
+        <div class="hero-treat hero-treat--kibble-r3" data-exit-x="56" data-exit-y="-315" data-exit-rot="54" data-stagger="0.08">
+          <img src="assets/hero-cat-kibble.png" alt="" class="hero-treat-img" width="849" height="840" />
+        </div>
+        <div class="hero-treat hero-treat--kibble-r4" data-exit-x="80" data-exit-y="-295" data-exit-rot="-50" data-stagger="0.17">
+          <img src="assets/hero-cat-kibble.png" alt="" class="hero-treat-img" width="849" height="840" />
+        </div>
+        <div class="hero-treat hero-treat--kibble-r5" data-exit-x="40" data-exit-y="-455" data-exit-rot="70" data-stagger="0.23">
+          <img src="assets/hero-cat-kibble.png" alt="" class="hero-treat-img" width="849" height="840" />
+        </div>
+        <div class="hero-treat hero-treat--kibble-r6" data-exit-x="66" data-exit-y="-280" data-exit-rot="-44" data-stagger="0.25">
+          <img src="assets/hero-cat-kibble.png" alt="" class="hero-treat-img" width="849" height="840" />
+        </div>
+      </div>
+
+      <div class="container hero-container">
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-title-lead">Seu pet merece</span>
+          <span class="hero-title-word">carinho</span>
+        </h1>
+
+        <div class="hero-stage">
+          <!-- Animais em primeiro plano -->
+          <div class="hero-puppy-wrap">
+            <img class="hero-brand-heart" src="assets/coracao-coreldraw.svg" alt="" aria-hidden="true" />
+            <img
+              src="assets/hero-puppy-kitten.png"
+              alt="Filhote de golden retriever e gatinho lado a lado"
+              class="hero-puppy"
+              width="1519"
+              height="1036"
+            />
+          </div>
+          <div class="hero-cta-float">
+            <a
+              href="https://wa.me/559391507825"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hero-main-cta"
+              aria-label="Agendar atendimento"
+            >
+              Agendar atendimento
+            </a>
+          </div>
+
+          <div class="hero-panel">
+            <div class="hero-panel-grid">
+              <h2 class="hero-panel-headline">Pronto para cuidar do seu melhor amigo?</h2>
+              <p class="hero-panel-desc">Consultas, exames, cirurgias, banho e tosa e pet shop reunidos em um atendimento acolhedor.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about-section" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="about-blob" aria-hidden="true"></div>
+          <img
+            src="assets/about-tutor-pet.png"
+            alt="Tutora sorridente abraçando seu cachorro com carinho"
+            class="about-photo"
+            width="822"
+            height="1137"
+          />
+        </div>
+
+        <div class="about-content">
+          <h2 class="section-title" id="sobre-titulo">Cuidado em cada fase da vida.</h2>
+          <span class="accent-bar" aria-hidden="true"></span>
+          <p class="about-text">
+            Atendimento completo, com carinho, técnica e atenção personalizada para o bem-estar do seu pet.
+          </p>
+          <a href="#servicos" class="btn-outline">Conheça a Dom Pet</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="services-section" id="servicos" aria-label="Serviços da Dom Pet">
+      <div class="container">
+        <div class="services-layout">
+          <div class="service-display" id="service-panel" aria-labelledby="service-title">
+            <h2 class="section-title service-info-title" id="service-title">Consultas veterinárias</h2>
+            <div class="heart-frame-wrap">
+              <!-- Sombra/contorno lilás externo -->
+              <img class="heart-frame-shadow" src="assets/coracao-coreldraw.svg" alt="" aria-hidden="true" />
+
+              <!-- Foto recortada exatamente no contorno do coração -->
+              <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+                <clipPath id="dompet-heart-clip" clipPathUnits="objectBoundingBox">
+                  <path transform="scale(.038799 .043799) translate(120.42085 44.63773) scale(1 -1)" d="M-98.34576 33.49757 C -98.03282 33.44428 -97.74935 33.30283 -97.52258 33.09987 C -97.15238 33.76460 -96.83943 34.45455 -96.57893 35.15839 C -96.53102 35.48636 -96.50608 35.82765 -96.50608 36.18170 C -96.50608 38.01402 -97.21332 39.66917 -98.35682 40.86283 C -99.49209 42.04800 -101.05909 42.78104 -102.78822 42.78104 C -103.56605 42.78104 -104.30844 42.63449 -104.98989 42.36605 C -105.69883 42.08712 -106.34683 41.67553 -106.90583 41.15962 L -107.53257 40.58135 L -108.16044 41.15962 C -108.71972 41.67468 -109.36885 42.08655 -110.07893 42.36605 C -110.76094 42.63420 -111.50362 42.78104 -112.28202 42.78104 C -114.01143 42.78104 -115.57843 42.04828 -116.71370 40.86283 C -117.85720 39.66917 -118.56472 38.01430 -118.56472 36.18170 C -118.56472 35.79846 -118.53524 35.42939 -118.47912 35.07761 C -118.22457 34.40183 -117.92183 33.73937 -117.56551 33.09987 C-119 29 -113 25 -108 23.11 Q-107.54 23.04 -107.08 23.11 C-102 25 -96 29 -98.34576 33.49757 Z" />
+                </clipPath>
+              </svg>
+              <div class="heart-photo-mask" id="heart-photo-mask">
+                <img
+                  src="assets/service-consultas.jpg"
+                  alt="Veterinária realizando consulta de rotina em cão na Dom Pet"
+                  class="heart-photo"
+                  id="service-photo"
+                  width="800"
+                  height="720"
+                />
+              </div>
+
+              <!-- Contorno magenta do coração com mãos do logotipo original -->
+              <img class="heart-frame-overlay" src="assets/coracao-coreldraw.svg" alt="" aria-hidden="true" />
+            </div>
+
+            <div class="service-info">
+              <div class="service-info-inner">
+                <p class="service-info-desc" id="service-desc">Cuidado de rotina para cães e gatos.</p>
+              </div>
+            </div>
+          </div>
+          <div class="service-pagination" id="service-pagination" role="group" aria-label="Escolher serviço"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANHO E TOSA E PET SHOP (EDITORIAL) -->
+    <section class="highlights-section" aria-label="Destaques de Banho e tosa e Pet shop">
+      <div class="container highlights-grid">
+        <button
+          type="button"
+          class="highlight-card"
+          data-select-service="banho-tosa"
+          aria-label="Selecionar serviço de Banho e tosa"
+        >
+          <div class="highlight-photo-wrap">
+            <img
+              src="assets/service-banho-tosa.jpg"
+              alt="Profissional escovando cachorro shih-tzu no banho e tosa"
+              class="highlight-photo"
+              width="800"
+              height="540"
+            />
+          </div>
+          <div class="highlight-meta">
+            <span class="highlight-line" aria-hidden="true"></span>
+            <span class="highlight-title">Banho e tosa</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          class="highlight-card"
+          data-select-service="petshop"
+          aria-label="Selecionar serviço de Pet shop"
+        >
+          <div class="highlight-photo-wrap">
+            <img
+              src="assets/service-petshop.jpg"
+              alt="Comedouro, brinquedos e caminha disponíveis no pet shop da Dom Pet"
+              class="highlight-photo"
+              width="800"
+              height="540"
+            />
+          </div>
+          <div class="highlight-meta">
+            <span class="highlight-line" aria-hidden="true"></span>
+            <span class="highlight-title">Pet shop</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact-banner" id="contato" aria-labelledby="contato-titulo">
+      <div class="container contact-inner">
+        <div class="contact-copy">
+          <h2 class="contact-title" id="contato-titulo">Vamos cuidar do seu pet?</h2>
+          <a
+            href="https://wa.me/559391507825"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-btn"
+          >
+            <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.6 21.4l4.7-1.2A9.5 9.5 0 1 0 12 2.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M8.7 7.1c-.4-.3-1.2-.2-1.6.4-1.2 1.4-.1 4 1.8 6s4.6 3.3 6.1 2.3c.7-.4.9-1.1.6-1.5l-2-1.1c-.3-.2-.5-.1-.7.2l-.5.7c-.9-.3-2.6-1.7-3.3-3l.6-.7c.2-.2.3-.5.2-.8Z" fill="currentColor"/>
+            </svg>
+            <span>Chamar no WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="contact-dog-wrap">
+          <img
+            src="assets/contact-peeking-dog.png"
+            alt="Cachorro beagle olhando com as patas apoiadas na borda"
+            class="contact-dog"
+            width="794"
+            height="578"
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#inicio" class="brand-logo brand-logo--footer" aria-label="Voltar ao topo da página da Dom Pet">
+        <img class="brand-image" src="assets/logo-dom-pet.png" alt="Dom Pet, consultório e estética animal" width="505" height="102" />
+      </a>
+
+      <span class="footer-divider" aria-hidden="true"></span>
+
+      <div class="footer-info">
+        <div class="footer-item">
+          <svg class="footer-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 21C15.5 17.4 19 14.176 19 10.2C19 6.224 15.866 3 12 3C8.134 3 5 6.224 5 10.2C5 14.176 8.5 17.4 12 21Z" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>Santarém, PA</span>
+        </div>
+
+        <a
+          href="https://www.instagram.com/dompetsantarem/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-item footer-link"
+        >
+          <svg class="footer-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/>
+          </svg>
+          <span>@dompetsantarem</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=onda-estavel-final"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
