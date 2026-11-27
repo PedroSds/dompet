@@ -2113,11 +2113,20 @@ body { padding-top: var(--site-header-height); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-container.is-entering-section .hero-title-lead,
-  .hero-container.is-entering-section .hero-title-word,
-  .hero-container.is-entering-section .hero-panel-headline,
-  .hero-container.is-entering-section .hero-panel-desc {
-    animation: textWaveIn .72s cubic-bezier(.25, .65, .3, 1) var(--entrance-delay, 0ms) backwards;
+  .hero-container.is-entering-section {
+    animation: none;
+  }
+
+  .hero-container.is-entering-section :is(.hero-title-lead, .hero-title-word,
+    .hero-panel-headline, .hero-panel-desc, .hero-main-cta) {
+    animation: heroSoftEntrance .78s cubic-bezier(.22, .72, .28, 1) backwards;
+  }
+
+  .hero-container.is-entering-section .hero-main-cta { animation-delay: .12s; }
+
+  @keyframes heroSoftEntrance {
+    from { opacity: .25; translate: 0 8px; }
+    to { opacity: 1; translate: 0 0; }
   }
 
   .hero-container.is-entering-section .hero-title-word { animation-delay: .08s; }
@@ -2138,16 +2147,7 @@ body { padding-top: var(--site-header-height); }
     to { mask-position: 0% 0; }
   }
 
-  @keyframes textWaveIn {
-    from {
-      opacity: .25;
-      clip-path: shape(from -12% -30%, line to -18% -30%, curve to -26% 130% with -40% 20% / -6% 70%, line to -12% 130%, close);
-    }
-    to {
-      opacity: 1;
-      clip-path: shape(from -12% -30%, line to 138% -30%, curve to 130% 130% with 116% 20% / 150% 70%, line to -12% 130%, close);
-    }
-  }
+
 }
 
 /* Release decorative layers when the treats leave the hero. */
@@ -2160,5 +2160,46 @@ body { padding-top: var(--site-header-height); }
 @media (max-width: 760px) {
   .hero-treats .hero-treat-img {
     filter: drop-shadow(0 3px 4px rgb(0 0 0 / 15%));
+  }
+}
+
+@media (max-width: 760px) {
+  .awaiting-mobile-images :is(.hero-puppy-wrap, .about-visual, .heart-frame-wrap,
+    .highlight-card, .contact-dog-wrap):not(.image-ready) {
+    visibility: hidden;
+  }
+
+  .hero-treats .hero-treat-img { filter: none; }
+  .hero-puppy-wrap .hero-puppy {
+    filter: drop-shadow(0 6px 9px rgb(21 17 57 / 17%));
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  :is(.about-visual, .heart-frame-wrap, .highlight-card, .contact-dog-wrap).is-entering-section {
+    animation: mobilePhotoEntrance .38s ease-out;
+  }
+
+  .hero-container.is-entering-section .hero-puppy-wrap.image-ready .hero-puppy {
+    animation: mobileHeroPetsEntrance .68s cubic-bezier(.22, .72, .28, 1);
+  }
+
+  @keyframes mobileHeroPetsEntrance {
+    from { translate: 0 7px; }
+    to { translate: 0 0; }
+  }
+
+  .heart-photo.is-revealing {
+    animation: mobileHeartSwap .36s ease-out both;
+  }
+
+  @keyframes mobilePhotoEntrance {
+    from { opacity: .84; translate: 0 3px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes mobileHeartSwap {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }

@@ -10,11 +10,15 @@
   <!-- Degular é uma fonte comercial; usamos Plus Jakarta Sans (corpo/UI) e Anton + Barlow Condensed (título condensado da hero e destaques) como equivalentes licenciadas no Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
+    if (matchMedia('(max-width: 760px)').matches && 'decode' in HTMLImageElement.prototype) {
+      document.documentElement.classList.add('awaiting-mobile-images');
+      setTimeout(() => document.documentElement.classList.remove('awaiting-mobile-images'), 5000);
+    }
     if (new URLSearchParams(location.search).get('fundo') === 'caixa') {
       document.documentElement.dataset.heroBackground = 'caixa';
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=mobile-leve" />
+  <link rel="stylesheet" href="styles.css?v=hero-abertura-fluida" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
@@ -356,7 +360,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=mobile-leve"></script>
+  <script src="script.js?v=entrada-imagens"></script>
 </body>
 </html>
 

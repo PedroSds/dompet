@@ -384,3 +384,25 @@ if ('IntersectionObserver' in window) {
     });
   });
 }
+
+// Mantém a foto e seus detalhes visuais juntos até o arquivo estar decodificado.
+if (document.documentElement.classList.contains('awaiting-mobile-images')) {
+  const photoGroups = [
+    ['.hero-puppy-wrap', '.hero-puppy'],
+    ['.about-visual', '.about-photo'],
+    ['.heart-frame-wrap', '#service-photo'],
+    ['.highlight-card', '.highlight-photo'],
+    ['.contact-dog-wrap', '.contact-dog'],
+  ];
+  photoGroups.forEach(([groupSelector, photoSelector]) => {
+    document.querySelectorAll(groupSelector).forEach((group) => {
+      const photo = group.querySelector(photoSelector);
+      if (!photo) {
+        group.classList.add('image-ready');
+        return;
+      }
+      const show = () => group.classList.add('image-ready');
+      photo.decode().then(show, show);
+    });
+  });
+}
